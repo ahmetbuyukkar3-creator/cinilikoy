@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çiniliköy Villaları · Daireni Tasarla</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kapıyı, zemini, duvar rengini ve ışığı kendiniz seçin; evinizi teslimden önce gerçek fotoğraf kalitesinde görün.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Çiniliköy Villaları · Daireni Tasarla">
+<meta property="og:description" content="Kapıyı, zemini, duvar rengini ve ışığı kendiniz seçin; evinizi teslimden önce gerçek fotoğraf kalitesinde görün.">
+<meta property="og:url" content="https://ahmetbuyukkar3-creator.github.io/cinilikoy/">
+<meta property="og:image" content="https://ahmetbuyukkar3-creator.github.io/cinilikoy/kapak.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="cinilikoy_giris/aksam.jpg">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --zemin: #efece6; --panel: #fbfaf7; --cizgi: #e4dfd6; --murekkep: #1f1c19; --soluk: #7d766c; --vurgu: #9a7848;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--zemin); color: var(--murekkep);
+    font: 15px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .duzen { display: grid; grid-template-columns: minmax(0, 1fr) 392px; height: 100vh; }
+
+  /* ---- vitrin: oda görseli ---- */
+  .vitrin { position: relative; min-width: 0; min-height: 0; padding: 26px; display: grid; place-items: center; }
+  .cerceve {
+    position: relative; overflow: hidden; border-radius: 14px; background: #d9d4cb;
+    box-shadow: 0 34px 70px -34px rgba(46, 34, 20, .55), 0 0 0 1px rgba(0, 0, 0, .06);
+    touch-action: pan-y;
+  }
+  .cerceve canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+  /* yavaş bağlantı: taban inene kadar bulanık küçük önizleme, seçim sürerken köşede küçük dönen halka */
+  .yer { position: absolute; inset: -14px; z-index: 3; background: #d9d4cb center / cover; filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .cerceve.bekliyor .yer { opacity: 1; transition: none; }
+  .cerceve::after {
+    content: ""; position: absolute; right: 16px; top: 16px; z-index: 5; width: 20px; height: 20px; border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, .5); border-top-color: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .04); opacity: 0; pointer-events: none;
+  }
+  .cerceve.yukleniyor::after { opacity: 1; transition: opacity .2s .3s; animation: don .8s linear infinite; }
+  @keyframes don { to { transform: rotate(360deg); } }
+  .rozet {
+    position: absolute; left: 16px; top: 16px; z-index: 5; padding: 7px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .92); font-size: 12.5px; letter-spacing: .02em; color: #3b352e;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+  }
+  .kiyas-dugme {
+    position: absolute; left: 16px; bottom: 16px; z-index: 8; border: 0; border-radius: 999px; padding: 10px 16px;
+    background: rgba(255, 255, 255, .94); font-weight: 600; font-size: 13.5px; box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
+  }
+  .kiyas-dugme[aria-pressed="true"] { background: var(--murekkep); color: #fff; }
+  .kiyas { position: absolute; inset: 0; z-index: 4; --x: 50%; cursor: ew-resize; }
+  .kiyas img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--x)) 0 0); user-select: none; pointer-events: none; }
+  .kiyas .cubuk { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); }
+  .kiyas .cubuk::after {
+    content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px;
+    border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 17px; letter-spacing: 2px;
+    color: #3b352e; box-shadow: 0 4px 14px rgba(0, 0, 0, .28);
+  }
+  .kiyas em { position: absolute; top: 16px; font-style: normal; font-size: 12.5px; padding: 7px 12px; border-radius: 999px; background: rgba(20, 18, 16, .72); color: #fff; }
+  .kiyas em.sol { left: 16px; } .kiyas em.sag { right: 16px; }
+  /* ---- dokunma noktaları: binada kat, kat planında oda (KUR "noktalar") ---- */
+  .kiyas:not([hidden]) ~ .noktalar { display: none; }
+  .nokta {
+    position: absolute; z-index: 5; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px;
+    border: 0; border-radius: 999px; padding: 8px 14px 8px 10px; background: rgba(255, 255, 255, .95); color: var(--murekkep);
+    font-weight: 600; font-size: 13.5px; white-space: nowrap; box-shadow: 0 3px 14px rgba(0, 0, 0, .28); cursor: pointer;
+    transition: background .15s, color .15s, transform .15s;
+  }
+  .nokta i { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--vurgu); flex: none; }
+  .nokta i::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--vurgu); opacity: 0; animation: nabiz 2.2s ease-out infinite; }
+  .nokta:hover, .nokta:focus-visible { background: var(--murekkep); color: #fff; transform: translate(-50%, -50%) scale(1.05); }
+  @keyframes nabiz { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .nokta i::after { animation: none; } }
+  @media (max-width: 920px) {
+    .nokta { font-size: 11.5px; padding: 6px 10px 6px 8px; gap: 6px; }
+    .cerceve.noktali .rozet { display: none; }               /* dar ekranda rozet üst sıradaki düğmeleri örtmesin */
+  }
+  [hidden] { display: none !important; }
+
+  /* ---- seçenek paneli ---- */
+  .panel {
+    background: var(--panel); border-left: 1px solid var(--cizgi); padding: 26px 26px 22px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 22px;
+  }
+  .marka { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--vurgu); font-weight: 600; }
+  h1 { margin: 6px 0 2px; font: 600 27px/1.15 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.015em; }
+  .alt { color: var(--soluk); font-size: 14px; }
+  .odalar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }   /* 7-8 oda iki sıraya sığar */
+  .oda { border: 1px solid var(--cizgi); background: #fff; border-radius: 10px; padding: 4px 4px 6px; text-align: center; min-width: 0; transition: border-color .2s, box-shadow .2s; }
+  .oda i { display: block; aspect-ratio: 4 / 3; border-radius: 7px; background: #ddd center / cover; margin-bottom: 5px; }
+  .oda b { display: block; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .oda[aria-pressed="true"] { border-color: var(--murekkep); box-shadow: 0 0 0 1px var(--murekkep); }
+  .grup-bas { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .grup-bas h2 { margin: 0; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--soluk); font-weight: 600; }
+  .grup-bas output { font-size: 13.5px; font-weight: 600; }
+  .cipler { display: flex; flex-wrap: wrap; gap: 14px 8px; }
+  /* her rengin altında adı yazar (Ahmet, 12 Ara 2026: "renklerin hepsi aklımızda kalmıyor") */
+  .cip-kutu { display: grid; justify-items: center; align-content: start; gap: 7px; width: 64px; cursor: pointer; }
+  .cip-kutu span { font-size: 11.5px; line-height: 1.2; text-align: center; color: var(--soluk); overflow-wrap: anywhere; }
+  .cip-kutu:has([aria-pressed="true"]) span { color: var(--murekkep); font-weight: 600; }
+  .cip-kutu.kucuk { width: 54px; gap: 6px; } .cip-kutu.kucuk span { font-size: 10.5px; }
+  .cip {
+    width: 52px; height: 52px; border-radius: 13px; border: 0; padding: 0; position: relative; background: var(--renk);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14), inset 0 -14px 18px -14px rgba(0, 0, 0, .28); transition: transform .15s;
+  }
+  .cip:hover { transform: translateY(-2px); }
+  .cip[aria-pressed="true"] { outline: 2px solid var(--murekkep); outline-offset: 3px; }
+  .cip.kucuk { width: 36px; height: 36px; border-radius: 50%; }
+  .cip.ozel { background: conic-gradient(#e7c7b5, #d8c9a3, #b7c7ad, #a9bfd1, #c6b3d1, #e7c7b5); overflow: hidden; }
+  .cip.ozel input { position: absolute; inset: -6px; width: 150%; height: 150%; opacity: 0; cursor: pointer; }
+  .isiklar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .isik { border: 0; background: none; padding: 0; text-align: left; }
+  .isik i { display: block; aspect-ratio: 3 / 2; border-radius: 10px; background: #ddd center / cover; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+  .isik span { display: block; margin-top: 6px; font-size: 12.5px; color: var(--soluk); line-height: 1.25; }
+  .isik[aria-pressed="true"] i { outline: 2px solid var(--murekkep); outline-offset: 3px; }
+  .isik[aria-pressed="true"] span { color: var(--murekkep); font-weight: 600; }
+  .dip { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--cizgi); display: grid; gap: 14px; }
+  .sayi { display: flex; align-items: baseline; gap: 10px; }
+  .sayi b { font: 600 40px/1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .sayi span { color: var(--soluk); font-size: 13.5px; line-height: 1.3; }
+  .ozet { font-size: 13px; color: #4b453d; line-height: 1.55; }
+  .dugmeler { display: flex; gap: 10px; }
+  .not { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--soluk); }
+  .dugme { flex: 1; border-radius: 11px; padding: 12px 14px; border: 1px solid var(--murekkep); background: var(--murekkep); color: #fff; font-weight: 600; font-size: 14px; }
+  .dugme.ikincil { background: transparent; color: var(--murekkep); border-color: var(--cizgi); flex: 0 0 auto; }
+  :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 3px; }
+
+  /* ---- Jarvis: konuşarak ya da yazarak gezme ---- */
+  .jarvis { border: 1px solid var(--cizgi); background: #fff; border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+  .j-satir { display: flex; align-items: center; gap: 10px; }
+  .j-mik { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--murekkep); color: #fff; display: grid; place-items: center; transition: background .2s, transform .15s; }
+  .j-mik svg { width: 20px; height: 20px; }
+  .j-mik:hover { transform: scale(1.05); }
+  .j-dalga { display: none; gap: 3px; align-items: center; height: 18px; }
+  .j-dalga i { width: 3px; height: 6px; border-radius: 2px; background: #fff; animation: jdalga .9s ease-in-out infinite; }
+  .j-dalga i:nth-child(2) { animation-delay: .15s; } .j-dalga i:nth-child(3) { animation-delay: .3s; }
+  .j-mik[aria-pressed="true"] { background: var(--vurgu); }
+  .j-mik[aria-pressed="true"] svg { display: none; } .j-mik[aria-pressed="true"] .j-dalga { display: flex; }
+  .j-mik[aria-pressed="true"]::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--vurgu); animation: nabiz 1.6s ease-out infinite; }
+  @keyframes jdalga { 0%, 100% { height: 6px; } 50% { height: 18px; } }
+  .j-yaz { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 14px; color: var(--murekkep); }
+  .j-yaz::placeholder { color: var(--soluk); }
+  .j-ses { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--cizgi); background: #fff; display: grid; place-items: center; color: var(--murekkep); }
+  .j-ses svg { width: 16px; height: 16px; }
+  .j-ses .kapali { display: none; } .j-ses[aria-pressed="false"] { color: var(--soluk); }
+  .j-ses[aria-pressed="false"] .acik { display: none; } .j-ses[aria-pressed="false"] .kapali { display: block; }
+  .j-cevap { font-size: 13.5px; line-height: 1.5; color: #4b453d; min-height: 20px; }
+  .j-cevap q { display: block; color: var(--soluk); font-style: italic; margin-bottom: 4px; }
+  .j-cevap b { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--vurgu); font-weight: 600; margin-bottom: 1px; }
+  .j-oneri { display: flex; flex-wrap: wrap; gap: 6px; }
+  .j-oneri button { border: 1px solid var(--cizgi); background: var(--panel); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; color: #4b453d; transition: border-color .15s, background .15s; }
+  .j-oneri button:hover { border-color: var(--murekkep); background: #fff; }
+  /* ---- Jarvis çerçevesi: dinlerken ve konuşurken görselin ÇEVRESİNDE dolanan ışık, ağır köşeler, üstte isim levhası,
+     altta ses dalgası. Ortayı kapatmaz (Ahmet, 12 Ara 2026: "ekranı kaplamayacak şekilde, çerçeve şeklinde, gösterişli ve
+     heybetli, etrafta olsun, animasyonlu konuşsun"). Işığın gücü (--guc) çalan kaydın ses zarfından gelir. ---- */
+  @property --jaci { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  @keyframes jdon { to { --jaci: 360deg; } }
+  .cerceve { transition: box-shadow .6s; }
+  .cerceve.j-isik {
+    transition: none;
+    box-shadow: 0 34px 70px -34px rgba(46, 34, 20, .55), 0 0 0 1px rgba(214, 180, 122, .85),
+      0 0 calc(34px + var(--guc, 0) * 52px) calc(0px + var(--guc, 0) * 10px) rgba(214, 180, 122, .8);
+  }
+  .j-cerceve { position: absolute; inset: 0; z-index: 6; border-radius: 14px; pointer-events: none; }
+  .j-halka {
+    position: absolute; inset: 0; border-radius: 14px; padding: 5px; opacity: 0; transition: opacity .4s;
+    background: conic-gradient(from var(--jaci), rgba(214, 180, 122, .5) 0deg, #d6b47a 34deg, #fff6e0 60deg, #d6b47a 86deg,
+      rgba(214, 180, 122, .5) 130deg, rgba(214, 180, 122, .5) 180deg, #d6b47a 214deg, #fff6e0 240deg, #d6b47a 266deg,
+      rgba(214, 180, 122, .5) 310deg, rgba(214, 180, 122, .5) 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: jdon 7s linear infinite; animation-play-state: paused; filter: brightness(calc(1 + var(--guc, 0) * .5));
+  }
+  .j-cerceve.etkin .j-halka { opacity: 1; animation-play-state: running; }
+  .j-cerceve.konusuyor .j-halka { animation-duration: 4.2s; }
+  .j-cerceve.dusunuyor .j-halka { animation-duration: 1.8s; }
+  /* içe doğru yumuşak ışık + ince ikinci çizgi (çerçeve içinde çerçeve) */
+  .j-cerceve::before { content: ""; position: absolute; inset: 0; border-radius: 14px; opacity: 0; transition: opacity .4s; box-shadow: inset 0 0 calc(70px + var(--guc, 0) * 60px) rgba(214, 180, 122, calc(.2 + var(--guc, 0) * .3)); }
+  .j-cerceve::after { content: ""; position: absolute; inset: 11px; border-radius: 7px; border: 1px solid rgba(240, 220, 180, .55); opacity: 0; transform: scale(1.012); transition: opacity .45s, transform .6s; }
+  .j-cerceve.etkin::before, .j-cerceve.etkin::after { opacity: 1; transform: none; }
+  .j-kose { position: absolute; width: 66px; height: 66px; border: 6px solid #ecd3a2; opacity: 0; filter: drop-shadow(0 0 9px rgba(236, 211, 162, .9));
+    transition: opacity .35s, transform .6s cubic-bezier(.2, .9, .3, 1.25); }
+  .j-kose.a { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 14px; transform: translate(22px, 22px); }
+  .j-kose.b { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 14px; transform: translate(-22px, 22px); }
+  .j-kose.c { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 14px; transform: translate(22px, -22px); }
+  .j-kose.d { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 14px; transform: translate(-22px, -22px); }
+  .j-cerceve.etkin .j-kose { opacity: 1; transform: none; }
+  .j-levha {
+    position: absolute; left: 50%; top: 0; transform: translate(-50%, -110%); display: flex; align-items: center; gap: 11px; white-space: nowrap;
+    padding: 11px 26px 12px; border-radius: 0 0 16px 16px; background: linear-gradient(#17130f, #2b241c); color: #f6e7c8;
+    border: 1px solid rgba(236, 211, 162, .8); border-top: 0; box-shadow: 0 12px 34px rgba(0, 0, 0, .4), 0 0 26px rgba(214, 180, 122, .35);
+    font-size: 13px; letter-spacing: .38em; text-transform: uppercase; font-weight: 600; opacity: 0;
+    transition: transform .5s cubic-bezier(.2, .9, .3, 1.2), opacity .3s;
+  }
+  .j-cerceve.etkin .j-levha { transform: translate(-50%, 0); opacity: 1; }
+  .j-levha em { font-style: normal; letter-spacing: .06em; text-transform: none; font-weight: 400; color: #cfb98f; font-size: 12.5px; }
+  .j-levha .j-dalga { display: flex; } .j-levha .j-dalga i { background: #ecd3a2; }
+  .j-bant { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; border-radius: 0 0 14px 14px; opacity: 0; transition: opacity .35s;
+    background: linear-gradient(to top, rgba(12, 9, 6, .9), rgba(12, 9, 6, .52) 46%, rgba(12, 9, 6, 0)); }
+  .j-cerceve.etkin .j-bant { opacity: 1; }
+  .j-soz { position: absolute; left: 50%; bottom: 84px; transform: translate(-50%, 8px); width: max-content; max-width: min(70%, 780px); text-align: center;
+    color: #fff; font-size: 19px; line-height: 1.42; font-weight: 500; text-shadow: 0 1px 12px rgba(0, 0, 0, .65); opacity: 0; transition: opacity .3s, transform .4s; }
+  .j-cerceve.etkin .j-soz { opacity: 1; transform: translate(-50%, 0); }
+  .cerceve canvas.j-dalgaform { position: absolute; inset: auto auto 16px 50%; transform: translateX(-50%); width: min(56%, 700px); height: 56px; opacity: 1; }   /* '.cerceve canvas' kuralını ezer */
+  .j-rozet {
+    position: absolute; right: 24px; bottom: 24px; z-index: 8; width: 58px; height: 58px; border-radius: 50%; border: 0; padding: 0;
+    background: var(--murekkep); color: #fff4dc; display: grid; place-items: center; box-shadow: 0 6px 22px rgba(0, 0, 0, .38);
+    transition: transform .15s, background .2s;
+  }
+  .j-rozet::before {
+    content: ""; position: absolute; inset: -4px; border-radius: 50%; padding: 3px;
+    background: conic-gradient(from var(--jaci), #d6b47a, #fff6e0 22%, #d6b47a 45%, rgba(214, 180, 122, .25) 70%, #d6b47a);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: jdon 6s linear infinite;
+  }
+  .j-rozet svg { width: 24px; height: 24px; }
+  .j-rozet:hover { transform: scale(1.07); }
+  .j-rozet[aria-pressed="true"] { background: #a9834c; }
+  .j-rozet[aria-pressed="true"] svg { display: none; } .j-rozet[aria-pressed="true"] .j-dalga { display: flex; }
+  @media (max-width: 920px) {
+    .j-halka { padding: 3px; } .j-kose { width: 36px; height: 36px; border-width: 4px; } .j-cerceve::after { inset: 7px; }
+    .j-levha { padding: 6px 14px 7px; font-size: 9.5px; gap: 7px; border-radius: 0 0 11px 11px; } .j-levha em { font-size: 10px; }
+    .j-levha .j-dalga { height: 12px; gap: 2px; } .j-levha .j-dalga i { width: 2px; }
+    .j-rozet { width: 46px; height: 46px; right: 14px; bottom: 14px; } .j-rozet svg { width: 20px; height: 20px; }
+    .j-bant { height: 126px; } .j-soz { bottom: 50px; max-width: 84%; font-size: 13.5px; line-height: 1.35; }
+    .cerceve canvas.j-dalgaform { height: 30px; bottom: 14px; width: 52%; }
+    .cerceve.j-isik .kiyas-dugme { opacity: 0; pointer-events: none; }                 /* dar ekranda dalganın altında kalmasın */
+    .cerceve.j-isik .rozet { opacity: 0; }                                             /* dar ekranda isim levhasıyla üst üste binmesin */
+  }
+  @media (prefers-reduced-motion: reduce) { .j-halka, .j-rozet::before { animation: none !important; } .j-kose, .j-levha { transition: none; } }
+
+  @media (prefers-reduced-motion: reduce) { .j-dalga i, .j-mik::after { animation: none !important; } }
+
+  @media (max-width: 920px) {
+    .duzen { grid-template-columns: 1fr; height: auto; }
+    .vitrin { padding: 12px; }
+    .panel { border-left: 0; border-top: 1px solid var(--cizgi); padding: 20px 18px 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cerceve canvas, .cip { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="duzen">
+  <main class="vitrin" id="vitrin">
+    <div class="cerceve" id="cerceve">
+      <canvas id="kA"></canvas><canvas id="kB"></canvas>
+      <div class="yer" id="yer"></div>
+      <div class="rozet" id="rozet"></div>
+      <div class="kiyas" id="kiyas" hidden>
+        <img id="onceGorsel" alt="Mimari görsel">
+        <div class="cubuk"></div>
+        <em class="sol">Mimari görsel</em><em class="sag">Gerçek görünüm</em>
+      </div>
+      <div class="noktalar" id="noktalar"></div>
+      <div class="j-cerceve" id="jCerceve" aria-hidden="true">
+        <i class="j-halka"></i><i class="j-kose a"></i><i class="j-kose b"></i><i class="j-kose c"></i><i class="j-kose d"></i>
+        <div class="j-bant"></div>
+        <div class="j-levha"><span class="j-dalga"><i></i><i></i><i></i></span>Jarvis<em id="jLevhaHal"></em></div>
+        <canvas class="j-dalgaform" id="jDalga"></canvas>
+        <div class="j-soz" id="jAlt"></div>
+      </div>
+      <button type="button" class="j-rozet" id="jRozet" aria-pressed="false" aria-label="Jarvis'e konuş" title="Jarvis'e konuş">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <span class="j-dalga" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button class="kiyas-dugme" id="kiyasDugme" aria-pressed="false" hidden>Mimari görselle karşılaştır</button>
+    </div>
+  </main>
+  <aside class="panel">
+    <header>
+      <div class="marka">Daireni Tasarla</div>
+      <h1 id="baslik"></h1>
+      <div class="alt" id="alt"></div>
+    </header>
+    <section class="jarvis" aria-label="Jarvis">
+      <div class="j-satir">
+        <button type="button" class="j-mik" id="jMik" aria-pressed="false" aria-label="Jarvis'e konuş" title="Bas ve konuş">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <span class="j-dalga" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <input class="j-yaz" id="jYaz" type="text" enterkeyhint="send" autocomplete="off" aria-label="Jarvis'e yaz" placeholder="Jarvis'e söyle ya da yaz">
+        <button type="button" class="j-ses" id="jSes" aria-pressed="true" aria-label="Sesli cevap" title="Sesli cevap açık / kapalı">
+          <svg class="acik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <svg class="kapali" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+        </button>
+      </div>
+      <div class="j-cevap" aria-live="polite"><q id="jDuyulan" hidden></q><b>Jarvis</b><span id="jSoz">Merhaba. Mikrofona basıp konuşun ya da yazın; evi birlikte gezelim.</span></div>
+      <div class="j-oneri" id="jOneri"></div>
+    </section>
+    <div class="odalar" id="odalar"></div>
+    <div id="gruplar" style="display:grid;gap:22px"></div>
+    <div class="dip">
+      <div class="sayi"><b id="sayi">0</b><span>farklı görünüm,<br>tek bir fotoğraftan</span></div>
+      <div class="ozet" id="ozet"></div>
+      <div class="dugmeler">
+        <button class="dugme" id="indir">Görseli indir</button>
+        <button class="dugme ikincil" id="sifirla">Sıfırla</button>
+      </div>
+      <p class="not" id="not">RM Orhan İnşaat · Çiniliköy Villaları için hazırlanmış tanıtım çalışmasıdır. Görseller temsilidir; uygulamada malzeme ve renk tonları farklılık gösterebilir.</p>
+    </div>
+  </aside>
+</div>
+
+<script src="ses/dizin.js"></script>
+<script src="cinilikoy_giris/veri.js"></script>
+<script src="cinilikoy_salon/veri.js"></script>
+<script src="cinilikoy_mutfak/veri.js"></script>
+<script src="cinilikoy_banyo/veri.js"></script>
+<script src="cinilikoy_yatak/veri.js"></script>
+<script src="cinilikoy_kemer/veri.js"></script>
+<script>
+(function () {
+  "use strict";
+  const ODALAR = window.ODALAR || {};
+  const HEPSI = ["cinilikoy_giris", "cinilikoy_salon", "cinilikoy_mutfak", "cinilikoy_banyo", "cinilikoy_yatak", "cinilikoy_kemer", "mutfak",
+    "apartman_dis", "apartman_plan", "apartman_salon", "apartman_mutfak", "apartman_yatak", "apartman_cocuk", "apartman_banyo", "apartman_balkon"].filter(k => ODALAR[k]);
+  const CIZIM = ["zemin", "dolap", "tezgah"];                 // alttan üste
+  const el = id => document.getElementById(id);
+  const kucuk = dosya => dosya.replace(/\.jpg$/, "_k.jpg");       // düğmelerdeki küçük önizleme (kur.py üretir)
+  const kA = el("kA"), kB = el("kB"), gecici = document.createElement("canvas");
+  const durum = {};
+  const ilk = o => ({ sahne: o.sahneler[0].id, secim: Object.fromEntries(o.gruplar.map(g => [g.id, g.secenekler[0].id])), duvar: "" });
+  let oda = new URLSearchParams(location.search).get("oda");
+  if (!HEPSI.includes(oda)) oda = HEPSI[0];
+  const SIRA = HEPSI.filter(k => (ODALAR[k].proje || "") === (ODALAR[oda].proje || ""));   // yalnız açılan projenin sahneleri
+  SIRA.forEach(k => { durum[k] = ilk(ODALAR[k]); });
+  let cizNo = 0, ust = null;
+  const kuyruk = [], inmis = new Set(); let inen = 0, onde = 0;   // arka plan indirme kuyruğu; inmiş dosyalar; süren istekler
+
+  const bellek = new Map();
+  function yukle(yol) {
+    if (!bellek.has(yol)) bellek.set(yol, new Promise((tamam, hata) => {
+      const g = new Image(); g.decoding = "async"; g.onload = () => { inmis.add(yol); tamam(g); };
+      g.onerror = () => { bellek.delete(yol); hata(new Error(yol)); };   // bağlantı koptuysa sonraki seçimde yeniden denensin
+      g.src = yol;
+    }));
+    return bellek.get(yol);
+  }
+  function carpan(hex, beyaz) {                                // boya rengi / beyaz boya = gölgeyi koruyan çarpan
+    const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255];
+    return "rgb(" + c.map((v, i) => Math.min(255, Math.round(v * 255 / beyaz[i]))).join(",") + ")";
+  }
+
+  async function ciz(aninda) {
+    const o = ODALAR[oda], d = durum[oda], kok = oda + "/", no = ++cizNo;
+    const sahne = o.sahneler.find(s => s.id === d.sahne);
+    const sirali = [...o.gruplar].sort((a, b) => CIZIM.indexOf(a.id) - CIZIM.indexOf(b.id));
+    const katmanlar = [];
+    for (const g of sirali) {
+      const s = g.secenekler.find(x => x.id === d.secim[g.id]);
+      if (s && s.katman && s.katman[d.sahne]) katmanlar.push(s.katman[d.sahne]);
+    }
+    const duvarVar = !!(d.duvar && o.duvar);
+    const cerceve = el("cerceve");
+    if (!inmis.has(kok + sahne.dosya)) {                        // taban henüz inmedi: bulanık küçük önizleme görünsün
+      el("yer").style.backgroundImage = 'url("' + kok + kucuk(sahne.dosya) + '")'; cerceve.classList.add("bekliyor");
+    }
+    cerceve.classList.add("yukleniyor"); onde++;                // kullanıcının isteği sürerken arka plan indirmesi bekler
+    let inenler;
+    try {
+      inenler = await Promise.all([
+        yukle(kok + sahne.dosya), duvarVar ? yukle(kok + o.duvar.maske.dosya) : null, ...katmanlar.map(k => yukle(kok + k.dosya))]);
+    } catch (e) {
+      if (no === cizNo) cerceve.classList.remove("bekliyor", "yukleniyor");
+      throw e;
+    } finally { onde--; pompa(); }
+    if (no !== cizNo) return;                                   // araya yeni seçim girdi
+    cerceve.classList.remove("bekliyor", "yukleniyor");
+    const [taban, maske, ...resimler] = inenler;
+    const hedef = ust === kA ? kB : kA;
+    if (ust) { ust.style.transition = "none"; ust.style.opacity = "1"; ust.style.zIndex = "1"; }
+    hedef.style.transition = "none"; hedef.style.opacity = "0"; hedef.style.zIndex = "2";
+    hedef.width = o.en; hedef.height = o.boy;
+    const c = hedef.getContext("2d");
+    c.drawImage(taban, 0, 0, o.en, o.boy);
+    katmanlar.forEach((k, i) => c.drawImage(resimler[i], k.x, k.y));
+    if (duvarVar) {                                             // en üstte: boya yalnız gerçek duvar piksellerine
+      const m = o.duvar.maske, t = gecici.getContext("2d");
+      gecici.width = m.w; gecici.height = m.h;
+      t.globalCompositeOperation = "source-over"; t.drawImage(taban, m.x, m.y, m.w, m.h, 0, 0, m.w, m.h);
+      t.globalCompositeOperation = "multiply"; t.fillStyle = carpan(d.duvar, o.duvar.beyaz); t.fillRect(0, 0, m.w, m.h);
+      t.globalCompositeOperation = "destination-in"; t.drawImage(maske, 0, 0);
+      c.drawImage(gecici, m.x, m.y);
+    }
+    void hedef.offsetWidth;
+    hedef.style.transition = aninda ? "none" : "opacity .55s ease";
+    hedef.style.opacity = "1";
+    ust = hedef;
+    document.documentElement.dataset.hazir = oda + "|" + JSON.stringify(d);
+  }
+
+  function sigdir() {
+    const o = ODALAR[oda], v = el("vitrin"), dar = matchMedia("(max-width: 920px)").matches;
+    const bos = dar ? 24 : 52, enMax = v.clientWidth - bos, boyMax = dar ? 1e9 : v.clientHeight - bos;
+    const en = Math.min(enMax, boyMax * o.en / o.boy);
+    el("cerceve").style.width = en + "px"; el("cerceve").style.height = en * o.boy / o.en + "px";
+  }
+
+  function dugme(sinif, basili, ic) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = sinif; b.setAttribute("aria-pressed", basili ? "true" : "false"); b.innerHTML = ic || "";
+    return b;
+  }
+  function adli(dugmeEl, ad, kucuk, tikla) {
+    const k = document.createElement("div"), s = document.createElement("span");
+    k.className = "cip-kutu" + (kucuk ? " kucuk" : ""); s.textContent = ad; k.append(dugmeEl, s);
+    s.onclick = () => (tikla || dugmeEl).click();
+    return k;
+  }
+  function grupKutusu(ad, secili) {
+    const kutu = document.createElement("section");
+    kutu.innerHTML = '<div class="grup-bas"><h2></h2><output></output></div>';
+    kutu.querySelector("h2").textContent = ad; kutu.querySelector("output").textContent = secili;
+    return kutu;
+  }
+
+  function odaAc(k) { if (k !== oda && SIRA.includes(k)) { oda = k; kiyasKapat(); arayuz(); sigdir(); ciz(true); sirala(); } }
+
+  function arayuz() {
+    const o = ODALAR[oda], d = durum[oda], kok = oda + "/";
+    el("baslik").textContent = o.baslik; el("alt").textContent = o.alt;
+    el("rozet").textContent = o.baslik + " · " + o.alt;
+
+    const odalar = el("odalar"); odalar.textContent = ""; odalar.hidden = SIRA.length < 2;
+    SIRA.forEach(k => {
+      const b = dugme("oda", k === oda, "<i></i><b></b>");
+      b.querySelector("i").style.backgroundImage = 'url("' + k + "/" + kucuk(ODALAR[k].sahneler[0].dosya) + '")';
+      const ok = ODALAR[k];                                     // kısa ad: KUR "kisa"; yoksa oda adı, başka projeyse proje adı
+      b.querySelector("b").textContent = ok.kisa || (ok.baslik === ODALAR[SIRA[0]].baslik ? ok.alt.split(" · ")[0] : ok.baslik);
+      b.title = ok.baslik + " · " + ok.alt;
+      b.onclick = () => odaAc(k);
+      odalar.append(b);
+    });
+
+    const gruplar = el("gruplar"); gruplar.textContent = "";
+    o.gruplar.forEach(g => {
+      const secili = g.secenekler.find(s => s.id === d.secim[g.id]);
+      const kutu = grupKutusu(g.ad, secili.ad), cipler = document.createElement("div");
+      cipler.className = "cipler";
+      g.secenekler.forEach(s => {
+        const b = dugme("cip", s.id === d.secim[g.id]);
+        b.style.setProperty("--renk", s.renk); b.title = s.ad; b.setAttribute("aria-label", g.ad + ": " + s.ad);
+        b.onclick = () => { d.secim[g.id] = s.id; arayuz(); ciz(); };
+        cipler.append(adli(b, s.ad));
+      });
+      kutu.append(cipler); gruplar.append(kutu);
+    });
+
+    if (o.duvar) {
+      const hazir = o.duvar.renkler.find(r => r[1] === d.duvar);
+      const kutu = grupKutusu("Duvar rengi", hazir ? hazir[0] : "Kendi rengin"), cipler = document.createElement("div");
+      cipler.className = "cipler";
+      o.duvar.renkler.forEach(r => {
+        const b = dugme("cip kucuk", r[1] === d.duvar);
+        b.style.setProperty("--renk", r[1] || "#f4f3f0"); b.title = r[0]; b.setAttribute("aria-label", "Duvar: " + r[0]);
+        b.onclick = () => { d.duvar = r[1]; arayuz(); ciz(); };
+        cipler.append(adli(b, r[0], true));
+      });
+      const ozel = document.createElement("label");
+      ozel.className = "cip kucuk ozel"; ozel.title = "Kendi rengini seç";
+      ozel.innerHTML = '<input type="color" aria-label="Kendi duvar rengini seç">';
+      const giris = ozel.querySelector("input");
+      giris.value = d.duvar || "#d6c4a8";
+      giris.oninput = () => { d.duvar = giris.value; kutu.querySelector("output").textContent = "Kendi rengin"; ozetYaz(); ciz(true); };
+      giris.onchange = () => arayuz();
+      cipler.append(adli(ozel, "Kendi rengin", true, giris)); kutu.append(cipler); gruplar.append(kutu);
+    }
+
+    const aktif = o.sahneler.find(s => s.id === d.sahne);
+    const isikKutu = grupKutusu("Işık", aktif.ad), isiklar = document.createElement("div");
+    isiklar.className = "isiklar";
+    o.sahneler.forEach(s => {
+      const b = dugme("isik", s.id === d.sahne, "<i></i><span></span>");
+      b.querySelector("i").style.backgroundImage = 'url("' + kok + kucuk(s.dosya) + '")'; b.querySelector("span").textContent = s.ad;
+      b.onclick = () => { d.sahne = s.id; arayuz(); ciz(); };
+      isiklar.append(b);
+    });
+    isikKutu.append(isiklar); if (o.sahneler.length > 1) gruplar.append(isikKutu);
+
+    let adet = o.sahneler.length * (o.duvar ? o.duvar.renkler.length : 1);
+    o.gruplar.forEach(g => { adet *= g.secenekler.length; });
+    el("sayi").textContent = adet.toLocaleString("tr-TR"); el("sayi").parentElement.hidden = adet < 2;
+    ozetYaz();
+    el("kiyasDugme").hidden = !o.once;
+    const nk = el("noktalar"); nk.textContent = ""; el("cerceve").classList.toggle("noktali", !!(o.noktalar && o.noktalar.length));
+    (o.noktalar || []).filter(n => SIRA.includes(n.git)).forEach(n => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "nokta";
+      b.style.left = n.x + "%"; b.style.top = n.y + "%"; b.innerHTML = "<i></i><span></span>";
+      b.querySelector("span").textContent = n.ad; b.onclick = () => odaAc(n.git);
+      nk.append(b);
+    });
+    jOneriYaz();
+    const km = Object.assign({ sol: "Mimari görsel", sag: "Gerçek görünüm", dugme: "Mimari görselle karşılaştır" }, o.once || {});
+    const kk = el("kiyas"); kk.querySelector(".sol").textContent = km.sol; kk.querySelector(".sag").textContent = km.sag;
+    el("onceGorsel").alt = km.sol; if (kk.hidden) el("kiyasDugme").textContent = km.dugme;
+    el("onceGorsel").dataset.yol = o.once ? kok + o.once.dosya : "";   // görsel ancak karşılaştırma açılınca iner
+  }
+
+  function ozetYaz() {
+    const o = ODALAR[oda], d = durum[oda], satir = [];
+    o.gruplar.forEach(g => satir.push(g.ad + ": " + g.secenekler.find(s => s.id === d.secim[g.id]).ad));
+    if (o.duvar) { const r = o.duvar.renkler.find(x => x[1] === d.duvar); satir.push("Duvar: " + (r ? r[0] : d.duvar.toUpperCase())); }
+    satir.push("Işık: " + o.sahneler.find(s => s.id === d.sahne).ad);
+    const govde = (o.sahneler.length > 1 || o.gruplar.length) ? satir.join("  ·  ") : "";
+    el("ozet").textContent = o.ipucu ? o.ipucu + (govde ? "  ·  " + govde : "") : govde;   // ipucu: "Kata dokun, daireye gir"
+  }
+
+  /* mimari görsel ↔ gerçek görünüm */
+  const kiyas = el("kiyas"), kiyasDugme = el("kiyasDugme");
+  // Karşılaştırma yazıları: varsayılan mimari görsel; sahne kendi yazısını verebilir (KUR "once_etiket": bugün / teslim günü)
+  const kiyasMetin = () => Object.assign({ sol: "Mimari görsel", sag: "Gerçek görünüm", dugme: "Mimari görselle karşılaştır" }, ODALAR[oda].once || {});
+  function kiyasKapat() { kiyas.hidden = true; kiyasDugme.setAttribute("aria-pressed", "false"); kiyasDugme.textContent = kiyasMetin().dugme; el("rozet").hidden = false; }
+  kiyasDugme.onclick = () => {
+    const ac = kiyas.hidden;
+    kiyas.hidden = !ac; kiyasDugme.setAttribute("aria-pressed", ac ? "true" : "false");
+    kiyasDugme.textContent = ac ? "Karşılaştırmayı kapat" : kiyasMetin().dugme;
+    el("rozet").hidden = ac;                                  // rozet soldaki "Bugün / Mimari görsel" yazısını örtmesin
+    const g = el("onceGorsel");
+    if (ac && g.dataset.yol && g.getAttribute("src") !== g.dataset.yol) g.src = g.dataset.yol;
+    if (ac) kiyas.style.setProperty("--x", "50%");
+  };
+  function kaydir(e) {
+    const k = kiyas.getBoundingClientRect();
+    kiyas.style.setProperty("--x", Math.max(0, Math.min(100, (e.clientX - k.left) / k.width * 100)) + "%");
+  }
+  kiyas.addEventListener("pointerdown", e => { kiyas.setPointerCapture(e.pointerId); kaydir(e); });
+  kiyas.addEventListener("pointermove", e => { if (e.buttons || e.pointerType === "touch") kaydir(e); });
+
+  el("sifirla").onclick = () => { durum[oda] = ilk(ODALAR[oda]); arayuz(); ciz(); };
+  el("indir").onclick = () => {
+    if (!ust) return;
+    ust.toBlob(b => {
+      if (!b) return;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "tasarimim-" + oda + ".jpg"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, "image/jpeg", 0.92);
+  };
+
+  /* ================= Jarvis: konuşarak ya da yazarak gezme ve tasarlama =================
+     Sunucu ve yapay zekâ çağrısı yok: söz tarayıcıda yazıya döner (Web Speech), aşağıdaki kurallarla anlaşılır ve sayfanın
+     kendi düğmelerinin yaptığı işi yapar. Kelimeler veri.js'teki oda, ışık, grup ve seçenek adlarından çıkar; yeni oda
+     eklenince kendiliğinden tanınır. Bilmediğini uydurmaz: fiyat, metrekare, teslim sorularında firmaya yönlendirir.
+     SES: tarayıcının kendi sesi KULLANILMAZ (Ahmet beğenmedi). Söyleyebileceği her cümle önceden Faher Jarvis'in sesiyle
+     kaydedilir (ses_uret.py -> ses/dizin.js: cümle -> dosya). Cümle değişirse ya da oda eklenirse ses_uret.py yeniden koşar;
+     kaydı olmayan cümle sessiz geçer, yalnız yazısı görünür. */
+  const J = { ses: true, dinliyor: false, tur: null, tani: null, sira: 0, son: "", hata: null, hiz: 1 };
+  const jMik = el("jMik"), jYaz = el("jYaz"), jSoz = el("jSoz"), jDuyulan = el("jDuyulan"), jAlt = el("jAlt"), jSes = el("jSes");
+  const J_YER = jYaz.placeholder;
+  // Jarvis'in beyni (jarvis_modal.py yayınlar). Boşsa sayfa eski düzende çalışır. Yerelde denerken ?beyin=http://127.0.0.1:8979
+  const BEYIN_CANLI = "https://ahmetbuyukkar3--daire-jarvis-web.us-east.modal.run";
+  const BEYIN = (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).get("beyin")) || BEYIN_CANLI;
+  const S = {                                    // sabit cümleler (hepsi seslendirilir)
+    dur: "Gezintiyi durdurdum.", tamam: "Tamam, bekliyorum.", zatenBurada: "Zaten buradayız.", turBitti: "Gezinti bu kadar. Bir odanın adını söyleyin ya da malzemeleri değiştirin.",
+    aksamHali: "Akşam hali.", ledHali: "Gizli LED ışığıyla.", isikYok: "Bu sahnede o ışık yok.", isikAyni: "Işık zaten böyle.",
+    led: "Yalnız gizli LED'ler yanıyor.", spot: "Spotları yaktım.", gunduz: "Gündüz ışığına geçtim.", aksam: "Akşam ışıklarını yaktım.",
+    zaten: "Zaten böyle seçili.", kiyasYok: "Bu sahnede karşılaştırma yok.", kiyasAcik: "Karşılaştırma açık; ortadaki çizgiyi sağa sola kaydırın.",
+    kiyasKapandi: "Karşılaştırmayı kapattım.", sifir: "İlk haline döndürdüm.", indir: "Görseli indiriyorum.",
+    bilgiYok: "Bu bilgi bende yok; en doğrusunu firma yetkilisinden öğrenebilirsiniz. Ben evi gezdirebilir, ışığı ve malzemeleri değiştirebilirim.",
+    merhaba: "Merhaba, ben Jarvis. Bir odanın adını söyleyin, ışığı ya da malzemeyi değiştirin; isterseniz “evi gezdir” deyin.",
+    anlamadim: "Bunu anlayamadım.",
+    yardim: "Şunları söyleyebilirsiniz: bir odanın adı, “akşam olsun”, bir malzemenin adı ya da “evi gezdir”.",
+    duyamadim: "Sizi duyamadım; bir daha dener misiniz?", izinYok: "Mikrofon izni yok; yazarak da söyleyebilirsiniz.",
+    tarayiciYok: "Bu tarayıcı konuşmayı tanımıyor; yazarak söyleyebilirsiniz.", mikYok: "Mikrofon açılamadı; yazarak da söyleyebilirsiniz.",
+    baglantiYok: "Şu an bağlanamadım; biraz sonra yeniden deneyin ya da yazarak söyleyin.",
+  };
+  const PLAN = SIRA.find(k => /_plan$/.test(k)) || null;
+  const duz = s => String(s || "").replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase()
+    .replace(/[çğıöşüâîû]/g, c => ({ "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u" })[c])
+    .replace(/[^a-z0-9]+/g, " ").trim();
+  const kucukTr = s => s.toLocaleLowerCase("tr-TR");
+  const liste = l => l.length > 1 ? l.slice(0, -1).join(", ") + " ve " + l[l.length - 1] : (l[0] || "");
+
+  // Türkçe ek ve yumuşama: "kapısını", "duvarı", "dolabı", "mutfağa" aynı köke düşsün ("kapısı" → kapi, "dolap" → dolap + dolab)
+  function kokler(w) {
+    w = w.replace(/(lar|ler)$/, "");
+    if (w.length > 4) w = w.replace(/s[iu]$/, "");
+    if (w.length > 4) w = w.replace(/[iu]$/, "");
+    const l = [w], es = { k: "g", g: "k", p: "b", b: "p", t: "d", d: "t" }[w[w.length - 1]];
+    if (es && w.length > 3) l.push(w.slice(0, -1) + es);
+    if (w === "beji") l.push("bej");
+    return l;
+  }
+  // söylenen kelime kökle başlıyor mu; kısa kökte ek de kısa olmalı ("ada" adaçayını, "iç" için'i yakalamasın)
+  const uyar = (w, kok) => w === kok || (kok.length > 2 && w.startsWith(kok) && w.length - kok.length <= (kok.length <= 3 ? 3 : 6));
+  const kelimeler = ad => duz(ad).split(" ").filter(w => w.length >= 3 || w === "tv" || w === "ic");
+  function eslesme(ad, sozler) {                 // adın kaç kelimesi söylendi ve hangi sözlerde (birbirine en yakın olanlar)
+    const k = kelimeler(ad);
+    const yer = k.map(w => { const kl = kokler(w), l = []; sozler.forEach((s, i) => { if (kl.some(x => uyar(s, x))) l.push(i); }); return l; }).filter(l => l.length);
+    let en = [], enAralik = 1e9;
+    if (yer.length) {
+      (function sec(i, secilen) {
+        if (i === yer.length) {
+          const a = Math.max(...secilen) - Math.min(...secilen);
+          if (a < enAralik && new Set(secilen).size === secilen.length) { enAralik = a; en = secilen.slice(); }
+          return;
+        }
+        yer[i].forEach(x => { secilen.push(x); sec(i + 1, secilen); secilen.pop(); });
+      })(0, []);
+      if (!en.length) en = [yer[0][0]];           // iki kelime aynı söze düşüyorsa tek eşleşme
+    }
+    return { n: en.length, oran: k.length ? en.length / k.length : 0, ilk: en.length ? Math.min(...en) : -1, idx: en };
+  }
+  const iyi = (a, b) => a.n !== b.n ? a.n > b.n : a.oran > b.oran;
+
+  // ---- sahneler: kısa ad ve alt başlıktaki o sahneye özgü kelimeler (ağırlık 2) + bilinen eş anlamlılar (ağırlık 1)
+  const SAHNE_EK = { dis: ["bina", "apartman", "disari", "cephe"], plan: ["plan", "kroki"], salon: ["salon", "oturma"],
+    mutfak: ["mutfak"], yatak: ["yatak", "ebeveyn"], cocuk: ["cocuk", "genc"], banyo: ["banyo", "dus"],
+    balkon: ["balkon", "manzara", "teras"], giris: ["giris", "antre", "hol"], kemer: ["kemer"] };
+  const SAHNE_SOZ = (() => {
+    const ad = {}, say = {}, sonuc = {};
+    SIRA.forEach(k => {
+      ad[k] = [...new Set(duz(ODALAR[k].kisa + " " + ODALAR[k].alt).split(" ").filter(w => w.length >= 3))];
+      ad[k].forEach(w => { say[w] = (say[w] || 0) + 1; });
+    });
+    SIRA.forEach(k => {
+      const l = [];
+      ad[k].filter(w => say[w] === 1).forEach(w => kokler(w).forEach(x => l.push([x, 2])));
+      (SAHNE_EK[k.split("_").pop()] || []).forEach(w => kokler(w).forEach(x => l.push([x, 1])));
+      sonuc[k] = l;
+    });
+    return sonuc;
+  })();
+  function sahneBul(sozler) {
+    let en = null, enPuan = 0;
+    SIRA.forEach(k => {
+      let p = 0; const gorulen = new Set();
+      SAHNE_SOZ[k].forEach(([kok, agirlik]) => {
+        if (!gorulen.has(kok) && sozler.some(w => uyar(w, kok))) { p += agirlik; gorulen.add(kok); }
+      });
+      if (p > enPuan) { enPuan = p; en = k; }
+    });
+    return en;
+  }
+  const yerAdi = k => ODALAR[k].kisa || ODALAR[k].alt.split(" · ")[0];
+  // odaya girince söylenen kısa cümle (tek kelimelik kayıt güvenilir çıkmıyor, o yüzden tam cümle)
+  const YER = { dis: "Şimdi binanın önündeyiz.", plan: "Şimdi kat planındayız.", salon: "Şimdi salondayız.", mutfak: "Şimdi mutfaktayız.",
+    yatak: "Şimdi ebeveyn yatak odasındayız.", cocuk: "Şimdi çocuk odasındayız.", banyo: "Şimdi banyodayız.", balkon: "Şimdi balkondayız.",
+    giris: "Şimdi giriş holündeyiz.", kemer: "Şimdi kemerli yatak odasındayız." };
+  const yerSoz = k => YER[k.split("_").pop()] || "Şimdi buradayız: " + yerAdi(k) + ".";
+  function tanit(k) {                             // sahnenin tanıtım cümlesi: KUR "jarvis" varsa o, yoksa adlardan kurulur
+    const o = ODALAR[k]; if (o.jarvis) return o.jarvis;
+    const l = o.gruplar.map(g => kucukTr(g.ad)); if (o.duvar) l.push("duvar rengi");
+    return o.alt.split(" · ")[0] + "." + (l.length ? " Burada değişebilenler: " + liste(l) + "." : "");
+  }
+
+  // ---- ışık
+  function isikBul(o, s) {
+    const bul = re => o.sahneler.find(x => re.test(duz(x.ad + " " + x.id))) || null;
+    if (/\b(led|gizli|ambiyans|los)/.test(s)) return { istendi: true, sahne: bul(/led|ambiyans/), soz: S.led };
+    if (/\bspot/.test(s)) return { istendi: true, sahne: bul(/spot/), soz: S.spot };
+    if (/\b(gunduz|sabah|ogle|aydinlik|gun isig)/.test(s)) return { istendi: true, sahne: bul(/gunduz/), soz: S.gunduz };
+    if (/\b(aksam|gece|karanlik|gun batimi|isiklari yak|isiklari ac|isigi yak|isigi ac)/.test(s)) return { istendi: true, sahne: bul(/tam/) || bul(/aksam/), soz: S.aksam };
+    return { istendi: false };
+  }
+
+  // ---- malzeme ve duvar rengi: önce adı geçen grup(lar), her grubun seçeneği kendi söz parçasında aranır
+  function secimBul(o, sozler) {
+    const adaylar = o.gruplar.map(g => ({ g, ad: g.ad, sec: g.secenekler.map(s => ({ ad: s.ad, deger: s.id })), e: eslesme(g.ad, sozler) }));
+    if (o.duvar) {
+      const e = eslesme("duvar", sozler), i = sozler.findIndex(w => /^(boya|renk|reng)/.test(w));
+      if (!e.n && i >= 0) { e.n = 1; e.oran = 1; e.ilk = i; e.idx = [i]; }
+      adaylar.push({ duvar: true, ad: "Duvar rengi", sec: o.duvar.renkler.map(r => ({ ad: r[0], deger: r[1] })), e });
+    }
+    const enIyiSecenek = (a, parca) => {
+      let en = null;
+      a.sec.forEach(s => { const e = eslesme(s.ad, parca); if (e.n && (!en || iyi(e, en.e))) en = { s, e }; });
+      return en;
+    };
+    const alinan = new Set();                    // aynı sözü iki grup isterse daha iyi uyan alır ("giriş kapısı" / "iç kapılar")
+    const anilan = adaylar.filter(a => a.e.n > 0).sort((a, b) => iyi(a.e, b.e) ? -1 : iyi(b.e, a.e) ? 1 : 0)
+      .filter(a => { if (a.e.idx.some(i => alinan.has(i))) return false; a.e.idx.forEach(i => alinan.add(i)); return true; })
+      .sort((a, b) => a.e.ilk - b.e.ilk);
+    const sonuc = [];
+    if (anilan.length) {
+      anilan.forEach((a, i) => {
+        const parca = sozler.slice(i ? a.e.ilk : 0, i + 1 < anilan.length ? anilan[i + 1].e.ilk : sozler.length);
+        const en = enIyiSecenek(a, parca);
+        sonuc.push({ a, s: en && en.s });
+      });
+    } else {
+      let en = null;
+      adaylar.forEach(a => { const x = enIyiSecenek(a, sozler); if (x && (!en || iyi(x.e, en.x.e))) en = { a, x }; });
+      if (en) sonuc.push({ a: en.a, s: en.x.s });
+    }
+    return sonuc;
+  }
+
+  // ---- çerçeve: dinlerken ve konuşurken görselin çevresinde ışık, altta ses dalgası (kaydın gerçek ses zarfıyla oynar)
+  const jCer = el("jCerceve"), jKutu = el("cerceve"), jRozet = el("jRozet"), jTuval = el("jDalga"), jx = jTuval.getContext("2d");
+  let jZarf = null, jRaf = 0;
+  function jHal(h) {                              // "" | "dinliyor" | "dusunuyor" | "konusuyor"
+    J.hal = h; jCer.className = "j-cerceve" + (h ? " etkin " + h : ""); jKutu.classList.toggle("j-isik", !!h);
+    if (h) el("jLevhaHal").textContent = h === "dinliyor" ? "dinliyor" : h === "dusunuyor" ? "düşünüyor" : "konuşuyor";
+    if (h && !jRaf) jRaf = requestAnimationFrame(jCiz);
+  }
+  function jCiz(z) {
+    jRaf = 0;
+    const oran = Math.min(2, window.devicePixelRatio || 1), en = jTuval.clientWidth, boy = jTuval.clientHeight;
+    if (jTuval.width !== Math.round(en * oran) || jTuval.height !== Math.round(boy * oran)) { jTuval.width = Math.round(en * oran); jTuval.height = Math.round(boy * oran); }
+    jx.setTransform(oran, 0, 0, oran, 0, 0); jx.clearRect(0, 0, en, boy);
+    if (!J.hal) { J.guc = 0; jKutu.style.setProperty("--guc", "0"); return; }
+    let guc;
+    if (J.hal === "dinliyor") guc = J.mik != null ? Math.min(1, 0.12 + J.mik * 7) : 0.3 + 0.16 * Math.sin(z / 360);   // mikrofondaki sesle oynar
+    else if (J.hal === "dusunuyor") guc = 0.24 + 0.14 * Math.sin(z / 150);
+    else if (jZarf && !jCalan.paused) guc = (+jZarf[Math.min(jZarf.length - 1, Math.floor(jCalan.currentTime * 30))] || 0) / 9;
+    else guc = 0.1 + 0.07 * Math.sin(z / 200);                                            // cümle arası / kaydı olmayan cümle
+    J.guc = (J.guc || 0) * 0.72 + guc * 0.28;
+    jKutu.style.setProperty("--guc", J.guc.toFixed(3));
+    const adim = en < 300 ? 6 : 9, adet = Math.floor(en / 2 / adim) - 3, orta = en / 2, renk = jx.createLinearGradient(0, 0, 0, boy);
+    renk.addColorStop(0, "#fff0cf"); renk.addColorStop(1, "#b8905a"); jx.fillStyle = renk;
+    for (let i = 0; i < adet; i++) {
+      const can = 0.5 + 0.5 * Math.sin(z / 95 + i * 1.7) * Math.sin(z / 240 + i * 0.63);  // çubuklar birbirinden bağımsız kıpırdar
+      const zar = Math.exp(-Math.pow(i / adet * 2.1, 2));                                 // ortada yüksek, kenarlara doğru söner
+      const h = Math.max(2.5, boy * 0.94 * J.guc * (0.3 + 0.7 * can) * (0.25 + 0.75 * zar)), g = adim * 0.42;
+      [orta + i * adim + adim / 2, orta - i * adim - adim / 2].forEach(x => {
+        jx.globalAlpha = 0.35 + 0.65 * zar;
+        if (jx.roundRect) { jx.beginPath(); jx.roundRect(x - g / 2, (boy - h) / 2, g, h, g / 2); jx.fill(); } else jx.fillRect(x - g / 2, (boy - h) / 2, g, h);
+      });
+    }
+    jx.globalAlpha = 1;
+    jRaf = requestAnimationFrame(jCiz);
+  }
+
+  // ---- söyleme: panelde yazı + çerçevede altyazı + önceden kaydedilmiş ses (parça parça, sırayla çalınır)
+  const jCalan = new Audio();
+  const secenekSoz = (ad, adlar) => ad + " için seçenekler: " + liste(adlar.map(kucukTr)) + ".";
+  const olduSoz = (ad, secenek) => ad + " " + kucukTr(secenek) + " oldu.";
+  function jSoyle(parcalar, bitince) {
+    if (!Array.isArray(parcalar)) parcalar = [parcalar];
+    const metin = parcalar.join(" "), no = ++J.sira; let bitti = false, i = 0;
+    J.son = metin; jSoz.textContent = metin; jAlt.textContent = metin; jZarf = null; jHal("konusuyor");
+    jCalan.pause();
+    const bitir = () => { if (bitti || no !== J.sira) return; bitti = true; jHal(J.dinliyor ? "dinliyor" : ""); if (bitince) bitince(); };
+    const sure = Math.max(2400, metin.length * 68) * J.hiz;
+    const dizin = window.JARVIS_SES || {}, kuyruk = J.ses ? parcalar.map(x => dizin[x]).filter(Boolean) : [];
+    if (!kuyruk.length) { setTimeout(bitir, sure); return; }
+    const cal = () => {
+      if (no !== J.sira) return;
+      if (i >= kuyruk.length) { setTimeout(bitir, 350); return; }
+      const kayit = kuyruk[i++];                                     // [dosya, ses zarfı (saniyede 30 rakam)]
+      jZarf = Array.isArray(kayit) ? kayit[1] : null;
+      jCalan.onended = cal; jCalan.onerror = cal; jCalan.src = "ses/" + (Array.isArray(kayit) ? kayit[0] : kayit);
+      const p = jCalan.play(); if (p && p.catch) p.catch(() => { if (no === J.sira) setTimeout(bitir, sure); });
+    };
+    cal(); setTimeout(bitir, sure * 2 + 4000);                       // emniyet: ses takılırsa gezinti kilitlenmesin
+  }
+  // Jarvis'in bu sayfada söyleyebileceği bütün cümleler (ses_uret.py bunları kaydeder)
+  function jCumleler() {
+    const l = new Set(Object.values(S));
+    SIRA.forEach(k => {
+      const o = ODALAR[k];
+      l.add(tanit(k)); l.add(yerSoz(k));
+      o.gruplar.forEach(g => { l.add(secenekSoz(g.ad, g.secenekler.map(x => x.ad))); g.secenekler.forEach(x => l.add(olduSoz(g.ad, x.ad))); });
+      if (o.duvar) { l.add(secenekSoz("Duvar rengi", o.duvar.renkler.map(r => r[0]))); o.duvar.renkler.forEach(r => l.add(olduSoz("Duvar rengi", r[0]))); }
+    });
+    return [...l];
+  }
+
+  // ---- beyin: söyleneni gerçekten anlayan sunucu (jarvis_beyin.py). Ses orada yazıya dökülür, bir model eyleme çevirir,
+  //      cevabı aynı sesle okur. Ulaşılamazsa sayfa eski düzene döner (tarayıcı yazıya döker, kalıplar anlar).
+  const jProje = () => ODALAR[oda].proje || "cinilikoy";
+  function jKatalog() {
+    return { ad: document.title, odalar: SIRA.map(k => {
+      const o = ODALAR[k];
+      return { id: k, ad: yerAdi(k), aciklama: [o.alt, o.jarvis].filter(Boolean).join(" | "),
+        isiklar: o.sahneler.map(x => ({ id: x.id, ad: x.ad })),
+        gruplar: o.gruplar.map(g => ({ id: g.id, ad: g.ad, secenekler: g.secenekler.map(x => ({ id: x.id, ad: x.ad })) })),
+        duvar: o.duvar ? o.duvar.renkler.map(r => r[0]) : null,
+        kiyas: o.once ? (o.once.dugme || "Mimari görselle karşılaştır") : null,
+        gecisler: (o.noktalar || []).filter(n => SIRA.includes(n.git)).map(n => n.ad + " > " + n.git) };
+    }) };
+  }
+  function jDurum() {
+    const o = ODALAR[oda], d = durum[oda], r = o.duvar && o.duvar.renkler.find(x => x[1] === d.duvar);
+    return { proje: jProje(), oda, isik: d.sahne, secim: Object.assign({}, d.secim), duvar: r ? r[0] : (d.duvar || null), kiyas: !kiyas.hidden, gezinti: !!J.tur };
+  }
+  function jUygula(e) {                                        // sunucunun döndürdüğü eylemleri sayfanın kendi düğmeleriyle uygular
+    let odaDegisti = false, degisti = false;
+    if (e.gezinti === "durdur") turDur();
+    if (e.git && SIRA.includes(e.git) && e.git !== oda) { oda = e.git; odaDegisti = true; kiyasKapat(); }
+    const o = ODALAR[oda], d = durum[oda];
+    if (e.isik && e.isik !== d.sahne && o.sahneler.some(x => x.id === e.isik)) { d.sahne = e.isik; degisti = true; }
+    (e.secimler || []).forEach(x => {
+      const g = o.gruplar.find(y => y.id === x.grup);
+      if (g && d.secim[g.id] !== x.secenek && g.secenekler.some(y => y.id === x.secenek)) { d.secim[g.id] = x.secenek; degisti = true; }
+    });
+    if (e.duvar && o.duvar) {
+      const r = o.duvar.renkler.find(x => x[0] === e.duvar), renk = r ? r[1] : (/^#[0-9a-f]{6}$/i.test(e.duvar) ? e.duvar.toLowerCase() : null);
+      if (renk && renk !== d.duvar) { d.duvar = renk; degisti = true; }
+    }
+    if (odaDegisti) { arayuz(); sigdir(); ciz(true); sirala(); } else if (degisti) { arayuz(); ciz(); }
+    if (e.kiyas === "ac" && o.once && kiyas.hidden) kiyasDugme.click();
+    if (e.kiyas === "kapat" && !kiyas.hidden) kiyasKapat();
+    if (e.sifirla) el("sifirla").click();
+    if (e.indir) el("indir").click();
+  }
+  function jIsit() {                                           // sunucuyu uyandırır (uyuyorsa ilk cevap birkaç saniye gecikir)
+    if (!BEYIN || J.kapali || Date.now() - (J.isitildi || 0) < 60000) return;
+    J.isitildi = Date.now();
+    fetch(BEYIN + "/hazir").then(r => r.json()).then(c => { J.beyin = !J.kapali && !!(c && c.hazir); }).catch(() => { J.beyin = false; J.isitildi = 0; });
+  }
+  const SUSKUN = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  function jKilitAc() {                                        // telefonlar sesi ancak dokunuş anında başlatılmış çalardan dinletir
+    if (J.kilit) return; J.kilit = true;
+    try { jCalan.onended = jCalan.onerror = null; jCalan.src = SUSKUN; const p = jCalan.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  }
+  function jSoyleCanli(metin, adres) {                         // sunucunun o an ürettiği cevabı yazar ve okur
+    const no = ++J.sira; let bitti = false;
+    J.son = metin; jSoz.textContent = metin; jAlt.textContent = metin; jZarf = null; jCalan.pause(); jHal("konusuyor");
+    const bitir = () => { if (bitti || no !== J.sira) return; bitti = true; jHal(J.dinliyor ? "dinliyor" : ""); };
+    const sure = Math.max(2400, metin.length * 68) * J.hiz;
+    if (!J.ses || !adres) { setTimeout(bitir, sure); return; }
+    fetch(adres).then(r => { if (!r.ok) throw 0; const z = r.headers.get("X-Zarf"); return r.blob().then(b => [b, z]); }).then(([b, z]) => {
+      if (no !== J.sira) return;
+      if (J.canli) URL.revokeObjectURL(J.canli);
+      J.canli = URL.createObjectURL(b); jZarf = z || null;
+      jCalan.onended = () => setTimeout(bitir, 350); jCalan.onerror = bitir; jCalan.src = J.canli;
+      const p = jCalan.play(); if (p && p.catch) p.catch(() => setTimeout(bitir, sure));
+    }).catch(() => setTimeout(bitir, sure));
+    setTimeout(bitir, sure * 2 + 9000);                        // emniyet
+  }
+  function jBeyin(girdi) {                                     // girdi: { metin } ya da { ses: Blob }
+    const no = ++J.sira, f = new FormData(), dur = new AbortController(), sayac = setTimeout(() => dur.abort(), 25000);
+    jCalan.pause(); jAlt.textContent = girdi.metin || "…"; jHal("dusunuyor");
+    f.append("durum", JSON.stringify(jDurum())); f.append("gecmis", JSON.stringify(J.gecmis || []));
+    if (girdi.metin) f.append("metin", girdi.metin);
+    if (girdi.ses) { const tip = girdi.ses.type || ""; f.append("ses", girdi.ses, "ses." + (/mp4|aac|m4a/.test(tip) ? "mp4" : /ogg/.test(tip) ? "ogg" : /wav/.test(tip) ? "wav" : "webm")); }
+    fetch(BEYIN + "/konus", { method: "POST", body: f, signal: dur.signal }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(c => {
+      clearTimeout(sayac); if (no !== J.sira) return;
+      if (c.duyulan) { jDuyulan.textContent = c.duyulan; jDuyulan.hidden = false; }
+      if (c.bos) { jHal(""); jSoyle(S.duyamadim); return; }
+      jUygula(c);
+      J.gecmis = (J.gecmis || []).concat([[c.duyulan || girdi.metin || "", c.soz]]).slice(-3);
+      if (c.gezinti === "baslat") { J.tur = { i: 0 }; jOneriYaz(); turAdim(); return; }
+      jSoyleCanli(c.soz, c.ses ? BEYIN + c.ses : null); jOneriYaz();
+    }).catch(() => {
+      clearTimeout(sayac); if (no !== J.sira) return;
+      jHal(""); J.beyin = false; J.isitildi = 0;                // bir sonraki denemede yeniden yoklanır
+      if (girdi.metin) jCalistir(girdi.metin, true); else jSoyle(S.baglantiYok);
+    });
+  }
+  // mikrofon (beyin varken): ses kaydedilir, susunca kendiliğinden biter (düğmeye bir daha basmak da bitirir), sunucuya gider
+  async function jKayit() {
+    if (J.kayit) { J.kayit.bitir(); return; }
+    jKilitAc(); turDur(); jCalan.pause(); J.sira++; J.isitildi = 0; jIsit();
+    let akis;
+    try { akis = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { jSoyle(e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? S.izinYok : S.mikYok); return; }
+    const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC(), an = ctx.createAnalyser(), tampon = new Uint8Array(1024);
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    an.fftSize = 1024; ctx.createMediaStreamSource(akis).connect(an);
+    const tur = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"].find(t => MediaRecorder.isTypeSupported(t));
+    const kayit = new MediaRecorder(akis, tur ? { mimeType: tur, audioBitsPerSecond: 48000 } : {}), parcalar = [], bas = performance.now();
+    let konustu = 0, sonSes = 0, taban = 0.02, enYuksek = 0, bitti = false, zaman = 0;
+    const dugme = v => { jMik.setAttribute("aria-pressed", v); jRozet.setAttribute("aria-pressed", v); };
+    const k = J.kayit = { bitir: () => { if (bitti) return; bitti = true; clearInterval(zaman); try { kayit.stop(); } catch (e) { kayit.onstop(); } } };
+    kayit.ondataavailable = e => { if (e.data && e.data.size) parcalar.push(e.data); };
+    kayit.onstop = () => {
+      akis.getTracks().forEach(t => t.stop()); try { ctx.close(); } catch (e) {}
+      J.kayit = null; J.mik = null; J.dinliyor = false; dugme("false"); jYaz.placeholder = J_YER;
+      if (konustu < 3 || !parcalar.length) { jHal(""); jSoyle(S.duyamadim); return; }
+      jBeyin({ ses: new Blob(parcalar, { type: kayit.mimeType || tur || "audio/webm" }) });
+    };
+    J.dinliyor = true; dugme("true"); jYaz.value = ""; jYaz.placeholder = "Dinliyorum…"; jAlt.textContent = "Dinliyorum…"; jHal("dinliyor");
+    kayit.start();
+    zaman = setInterval(() => {
+      an.getByteTimeDomainData(tampon); let t = 0; for (let i = 0; i < tampon.length; i++) { const v = (tampon[i] - 128) / 128; t += v * v; }
+      const seviye = Math.sqrt(t / tampon.length), simdi = performance.now() - bas;
+      J.mik = seviye; enYuksek = Math.max(enYuksek, seviye);
+      if (simdi < 350) taban = Math.min(0.08, Math.max(taban, seviye * 1.8));            // ortam gürültüsü
+      if (seviye > Math.max(0.03, taban)) { konustu++; sonSes = simdi; }
+      if (enYuksek === 0 && simdi > 1500) { if (simdi > 6000) { konustu = 3; k.bitir(); } return; }   // ses ölçülemiyorsa (bazı telefonlar) 6 sn sonra yolla
+      if ((konustu >= 3 && simdi - sonSes > 1100) || (konustu < 3 && simdi > 7000) || simdi > 15000) k.bitir();
+    }, 50);
+  }
+
+  // ---- gezinti: sahneleri sırayla açar, tanıtır, varsa akşam ışığını gösterir; herhangi bir dokunuş ya da "dur" bitirir
+  function turDur() {
+    if (!J.tur) return false;
+    J.tur = null; J.sira++; jCalan.pause(); jHal("");
+    return true;
+  }
+  function turAdim() {
+    const t = J.tur; if (!t) return;
+    if (t.i >= SIRA.length) { J.tur = null; jSoyle(S.turBitti); jOneriYaz(); return; }
+    const k = SIRA[t.i], o = ODALAR[k];
+    durum[k].sahne = o.sahneler[0].id;
+    if (k !== oda) { oda = k; kiyasKapat(); arayuz(); sigdir(); ciz(true); sirala(); } else { arayuz(); ciz(); }
+    jSoyle(tanit(k), () => {
+      if (J.tur !== t) return;
+      const ikinci = o.sahneler.find(x => x.id !== o.sahneler[0].id && /led|ambiyans/.test(duz(x.ad + " " + x.id)))
+        || o.sahneler.find(x => x.id !== o.sahneler[0].id && /aksam/.test(duz(x.ad + " " + x.id)));
+      const sonraki = () => { if (J.tur !== t) return; t.i++; turAdim(); };
+      if (!ikinci) return sonraki();
+      durum[k].sahne = ikinci.id; arayuz(); ciz();
+      jSoyle(/led|ambiyans/.test(duz(ikinci.ad + " " + ikinci.id)) ? S.ledHali : S.aksamHali, sonraki);
+    });
+  }
+
+  // ---- söyleneni anla ve uygula
+  function jCalistir(ham, yerel) {                 // yerel: beyne sorma (beyin cevap veremeyince buraya döner)
+    const s = duz(ham), sozler = s.split(" ").filter(Boolean); if (!sozler.length) return;
+    const beyin = J.beyin && !yerel;
+    const var_ = re => re.test(s);
+    jDuyulan.textContent = String(ham).trim(); jDuyulan.hidden = false;
+    if (J.tur) { const dur = var_(/\b(dur|durdur|yeter|sus|kes|tamam)\b/); turDur(); if (dur) { jSoyle(S.dur); jOneriYaz(); return; } }
+    else if (var_(/^(dur|durdur|sus|yeter)\b/)) { jCalan.pause(); jSoyle(S.tamam); return; }
+    if (beyin && sozler.length > 5) return jBeyin({ metin: String(ham).trim() });        // uzun, doğal cümle: kalıpla uğraşma
+    if (var_(/gezdir|gezinti|tur at|turla|tanit|dolastir|evi anlat|bastan sona/)) { J.tur = { i: 0 }; jOneriYaz(); turAdim(); return; }
+
+    if (var_(/fiyat|kac para|ne kadar|ucret|taksit|pesin|kredi|metrekare|m2|ne zaman|tapu|adres|konum|aidat|kac oda|kac kat|kac daire|otopark|asansor/)) {
+      if (beyin) return jBeyin({ metin: String(ham).trim() });
+      jSoyle(S.bilgiYok); jOneriYaz(); return;
+    }
+    const cevap = []; let odaDegisti = false, degisti = false, anlasildi = false;
+    const kiyasIstek = var_(/karsilastir|bugunku|simdiki hal|insaat hal|mimari gorsel|once sonra|onceki hal/);
+    // 1) nereye
+    let hedef = null;
+    if (PLAN && var_(/\b(\d|bir|iki|uc|ust|alt|zemin)\w*\s+kat|\biceri gir|\bdaireye gir|\bicini goster/)) hedef = PLAN;
+    else hedef = sahneBul(sozler);
+    if (!hedef && !kiyasIstek && var_(/\b(sonraki|siradaki|ileri)\b/)) hedef = SIRA[(SIRA.indexOf(oda) + 1) % SIRA.length];
+    if (!hedef && !kiyasIstek && var_(/\b(onceki|geri)\b/)) hedef = SIRA[(SIRA.indexOf(oda) - 1 + SIRA.length) % SIRA.length];
+    if (hedef) { anlasildi = true; if (hedef !== oda) { oda = hedef; odaDegisti = true; kiyasKapat(); } }
+    const o = ODALAR[oda], d = durum[oda];
+    // 2) ışık
+    const isik = isikBul(o, s);
+    if (isik.istendi) {
+      anlasildi = true;
+      if (!isik.sahne) cevap.push(S.isikYok);
+      else if (isik.sahne.id === d.sahne) cevap.push(S.isikAyni);
+      else { d.sahne = isik.sahne.id; degisti = true; cevap.push(isik.soz); }
+    }
+    // 3) malzeme ve duvar rengi
+    secimBul(o, sozler).forEach(x => {
+      anlasildi = true;
+      if (!x.s) { if (!hedef) cevap.push(secenekSoz(x.a.ad, x.a.sec.map(y => y.ad))); return; }   // "kemerli odaya git" kemer panelini sormuyor
+      const simdi = x.a.duvar ? d.duvar : d.secim[x.a.g.id];
+      if (simdi === x.s.deger) { if (!cevap.includes(S.zaten)) cevap.push(S.zaten); return; }
+      if (x.a.duvar) d.duvar = x.s.deger; else d.secim[x.a.g.id] = x.s.deger;
+      degisti = true; cevap.push(olduSoz(x.a.ad, x.s.ad));
+    });
+    if (odaDegisti) { arayuz(); sigdir(); ciz(true); sirala(); } else if (degisti) { arayuz(); ciz(); }
+    // 4) karşılaştırma, sıfırlama, indirme
+    if (kiyasIstek) {
+      anlasildi = true;
+      if (!o.once) cevap.push(S.kiyasYok);
+      else { if (kiyas.hidden) kiyasDugme.click(); cevap.push(S.kiyasAcik); }
+    } else if (!kiyas.hidden && var_(/\bkapat/)) { anlasildi = true; kiyasKapat(); cevap.push(S.kiyasKapandi); }
+    if (var_(/sifirla|bastan al|ilk hal|eski hal/)) { anlasildi = true; el("sifirla").click(); cevap.push(S.sifir); }
+    if (var_(/\bindir|kaydet|gorseli al/)) { anlasildi = true; el("indir").click(); cevap.push(S.indir); }
+    // 5) cevap
+    if (odaDegisti) cevap.unshift(cevap.length ? yerSoz(oda) : tanit(oda));
+    else if (hedef && !cevap.length) cevap.push(S.zatenBurada);
+    if (!anlasildi) {
+      if (var_(/^(merhaba|selam|hey|jarvis|gunaydin|iyi gunler|iyi aksamlar)\b/) && sozler.length < 3) cevap.push(S.merhaba);
+      else if (beyin) return jBeyin({ metin: String(ham).trim() });
+      else { if (!var_(/ne yapabil|yardim|neler|komut|nasil/)) cevap.push(S.anlamadim); cevap.push(S.yardim); }
+    }
+    jSoyle(cevap); jOneriYaz();
+  }
+
+  // ---- öneriler: o sahnede söylenebilecek birkaç örnek (dokununca da çalışır)
+  function jOneriYaz() {
+    const o = ODALAR[oda], d = durum[oda], l = [], kutu = el("jOneri");
+    if (J.tur) l.push(["Dur", "dur"]);
+    else {
+      const gorulen = new Set();
+      (o.noktalar || []).filter(n => SIRA.includes(n.git) && !gorulen.has(n.git) && gorulen.add(n.git)).slice(0, 2).forEach(n => l.push([n.ad, n.ad]));
+      if (o.sahneler.length > 1) l.push(/gunduz/.test(duz(d.sahne)) ? ["Akşam olsun", "akşam olsun"] : ["Gündüz olsun", "gündüz olsun"]);
+      const g = o.gruplar[0], s = g && g.secenekler.find(x => x.id !== d.secim[g.id]);
+      if (s) l.push([g.ad + ": " + s.ad, g.ad + " " + s.ad]);
+      if (o.once && kiyas.hidden) l.push([kiyasMetin().dugme, "karşılaştır"]);
+      l.push(["Evi gezdir", "evi gezdir"]);
+    }
+    kutu.textContent = "";
+    l.slice(0, 4).forEach(([ad, komut]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = ad;
+      b.onclick = () => jCalistir(komut);
+      kutu.append(b);
+    });
+  }
+
+  // ---- mikrofon (Chrome, Edge, Safari); olmayan tarayıcıda yazı kutusu çalışır
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  jMik.onclick = jRozet.onclick = () => {
+    if (J.kayit || (J.beyin && navigator.mediaDevices && window.MediaRecorder)) { jKayit(); return; }
+    jIsit();
+    if (!SR) { jSoyle(S.tarayiciYok); jYaz.focus(); return; }
+    if (J.dinliyor) { if (J.tani) J.tani.stop(); return; }
+    jCalan.pause();
+    const t = J.tani = new SR(); let son = "";
+    t.lang = "tr-TR"; t.interimResults = true; t.maxAlternatives = 1;
+    t.onstart = () => {
+      J.dinliyor = true; J.hata = null; J.sira++; jMik.setAttribute("aria-pressed", "true"); jRozet.setAttribute("aria-pressed", "true");
+      jYaz.value = ""; jYaz.placeholder = "Dinliyorum…"; jAlt.textContent = "Dinliyorum…"; jHal("dinliyor");
+    };
+    t.onresult = e => {
+      let m = ""; for (let i = 0; i < e.results.length; i++) m += e.results[i][0].transcript;
+      jYaz.value = m; jAlt.textContent = m || "Dinliyorum…"; if (e.results[e.results.length - 1].isFinal) son = m;
+    };
+    t.onerror = e => { J.hata = e.error; };
+    t.onend = () => {
+      J.dinliyor = false; jMik.setAttribute("aria-pressed", "false"); jRozet.setAttribute("aria-pressed", "false"); jYaz.placeholder = J_YER; jHal("");
+      const m = (son || jYaz.value).trim(); jYaz.value = "";
+      if (m) jCalistir(m);
+      else if (J.hata === "not-allowed" || J.hata === "service-not-allowed") jSoyle(S.izinYok);
+      else jSoyle(S.duyamadim);
+    };
+    try { t.start(); } catch (e) { jSoyle(S.mikYok); }
+  };
+  jYaz.onkeydown = e => { if (e.key === "Enter") { const m = jYaz.value.trim(); if (m) { jYaz.value = ""; jKilitAc(); jCalistir(m); } } };
+  jYaz.onfocus = jIsit;
+  jIsit();
+  jSes.onclick = () => {
+    J.ses = !J.ses; jSes.setAttribute("aria-pressed", J.ses ? "true" : "false");
+    if (!J.ses) jCalan.pause();
+  };
+  document.addEventListener("pointerdown", e => { if (J.tur && !e.target.closest(".j-oneri")) { turDur(); jOneriYaz(); } }, true);
+  window.jarvis = { soyle: jCalistir, cumleler: jCumleler, goster: jHal, katalog: jKatalog, proje: jProje, uygula: jUygula, beyin: () => !!J.beyin, kalip: () => { J.kapali = true; J.beyin = false; }, hiz: x => { J.hiz = x; }, durum: () => ({ hal: J.hal || "", oda, sahne: durum[oda].sahne, secim: Object.assign({}, durum[oda].secim), duvar: durum[oda].duvar, tur: !!J.tur, kiyas: !kiyas.hidden, cevap: J.son }) };
+
+  if (!SIRA.length) { document.body.textContent = "Görsel verisi bulunamadı (önce kur.py çalıştırılmalı)."; return; }
+  addEventListener("resize", sigdir);
+  arayuz(); sigdir(); ciz(true);
+  /* Seçim anında beklemesin diye katmanlar arkadan iner: önce açık oda, sonra diğerleri; aynı anda en çok 2 dosya;
+     kullanıcının kendi seçimi inerken yeni dosyaya başlanmaz (telefonda isteğin önüne geçmesin). Veri tasarrufu açıksa yalnız açık oda. */
+  function odaDosyalari(k) {
+    const o = ODALAR[k], l = o.sahneler.map(s => k + "/" + s.dosya);
+    o.gruplar.forEach(g => g.secenekler.forEach(s => s.katman && Object.values(s.katman).forEach(x => x && l.push(k + "/" + x.dosya))));
+    if (o.duvar) l.push(k + "/" + o.duvar.maske.dosya);
+    return l;
+  }
+  function pompa() {
+    while (!onde && inen < 2 && kuyruk.length) {
+      const yol = kuyruk.shift();
+      if (bellek.has(yol)) continue;
+      inen++; yukle(yol).catch(() => {}).then(() => { inen--; pompa(); });
+    }
+  }
+  function sirala() {
+    const tasarruf = navigator.connection && navigator.connection.saveData;
+    kuyruk.length = 0;
+    [oda, ...(tasarruf ? [] : SIRA.filter(k => k !== oda))].forEach(k => odaDosyalari(k).forEach(y => { if (!bellek.has(y)) kuyruk.push(y); }));
+    pompa();
+  }
+  /* sayfa "yüklendi" sayıldıktan sonra başlar: tarayıcının yükleniyor işareti arka plan indirmeleri bitene kadar dönmesin */
+  if (document.readyState === "complete") sirala(); else addEventListener("load", () => setTimeout(sirala, 200), { once: true });
+})();
+</script>
+</body>
+</html>
